@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}About Us | Laguna Doctors Hospital PT{% endblock %}
+
+{% block content %}
+<main class="page-body">
+    <div class="container">
+
+        <div class="about-card">
+            <div class="about-badge-wrap">
+                <div class="logo-badge">
+                <img src="{{ url_for('static', filename='logos.png') }}" 
+                    alt="Laguna Doctors Hospital Logo"
+                    width="120" 
+                    height="120"
+                    style="object-fit: contain;">
+                </div>
+            </div>
+            <div class="about-text">
+                <h2>At <span class="highlight">Laguna Doctors Hospital</span>: Physical Therapy</h2>
+                <p>We are committed to helping you return to the life you love. Our facility combines expert clinical knowledge with a warm, patient-centered approach to treat a wide range of conditions, from knee and neck pain to balance and dizziness issues.</p>
+                <p>Our multidisciplinary team of licensed physical and occupational therapists works alongside your physicians to create individualised treatment plans that prioritise both recovery and quality of life.</p>
+                <p>Whether you're recovering from surgery, managing a chronic condition, or seeking relief from acute pain, we are here every step of the way.</p>
+            </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="about-stats">
+            <div class="stat-item">
+                <span class="stat-num">500+</span>
+                <span class="stat-label">Patients Treated</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">10+</span>
+                <span class="stat-label">Years of Service</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">4</span>
+                <span class="stat-label">Therapy Specialties</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">98%</span>
+                <span class="stat-label">Patient Satisfaction</span>
+            </div>
+        </div>
+
+    </div>
+</main>
+{% endblock %}

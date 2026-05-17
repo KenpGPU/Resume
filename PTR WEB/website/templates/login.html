@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laguna Doctors Hospital - Admin Login</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="branding-section">
+        <div class="hospital-info">
+            <img src="{{ url_for('static', filename='logos.png') }}" alt="Laguna Doctors Hospital Logo" class="main-logo">
+            <div class="logo-text">
+                <h1>Laguna Doctors Hospital</h1>
+                <h2>PHYSICAL THERAPY</h2>
+            </div>
+        </div>
+
+        <div class="welcome-text">
+            <h1>Welcome Back!</h1>
+            <p>Please Login your account</p>
+        </div>
+    </div>
+
+    <div class="login-card-section">
+        <div class="login-card">
+            <h3>ADMIN LOGIN</h3>
+            <form action="#" method="post">
+                
+                <div class="input-group">
+                    <label for="adminUser">Admin user</label>
+                    <div class="input-field-wrapperr">
+                        <span class="icon input-left-icon"><i class="fas fa-envelope"></i></span>
+                        <input type="text" id="adminUser" name="adminUser" placeholder="Email" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-field-wrapper">
+                        <span class="icon input-left-icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                        <i class="fas fa-eye input-right-icon" id="togglePassword"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">LOGIN</button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>&copy; 2026 Renewal Physical Therapy. Dedicated to your mobility and comfort.</p>
+</footer>
+
+<script>
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
+
+    togglePassword.addEventListener('click', function () {
+        // Toggle the type attribute
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        
+        // Toggle the icon class (eye vs eye-slash)
+        this.classList.toggle('fa-eye');
+        this.classList.toggle('fa-eye-slash');
+    });
+</script>
+
+</body>
+</html>

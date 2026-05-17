@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block title %}{{ condition.name }} | Laguna Doctors Hospital PT{% endblock %}
+
+{% block extra_css %}
+<style>
+.condition-hero {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+    padding: 52px 0 44px;
+    color: var(--white);
+    text-align: center;
+}
+
+.condition-hero-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.condition-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 10px;
+}
+
+.condition-hero-summary {
+    font-size: 1.05rem;
+    opacity: 0.85;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+/* Info cards grid */
+.condition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin: 48px 0;
+}
+
+.condition-block {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 28px 26px;
+    box-shadow: var(--shadow-sm);
+    border-top: 5px solid var(--green-light);
+}
+
+.condition-block h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.condition-block p {
+    color: var(--text-mid);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Warning box */
+.condition-warning {
+    background: #fff8e1;
+    border-left: 5px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.condition-warning-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.condition-warning h4 {
+    color: #92400e;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.condition-warning p {
+    color: #78350f;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* CTA */
+.condition-cta {
+    text-align: center;
+    padding: 48px 0 20px;
+}
+
+.condition-cta p {
+    color: var(--text-soft);
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.btn-book-large {
+    display: inline-block;
+    background: var(--green-dark);
+    color: var(--white);
+    padding: 16px 40px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background var(--transition), transform var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-book-large:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--green-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+    transition: gap var(--transition);
+}
+
+.btn-back:hover { gap: 10px; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero banner -->
+<div class="condition-hero">
+    <span class="condition-hero-icon">{{ condition.icon }}</span>
+    <h1 class="condition-hero-title">{{ condition.name }}</h1>
+    <p class="condition-hero-summary">{{ condition.summary }}</p>
+</div>
+
+<main class="page-body">
+    <div class="container">
+
+        <a href="{{ url_for('views.homepage') }}" class="btn-back">← Back to Home</a>
+
+        <!-- Info grid -->
+        <div class="condition-grid">
+
+            <div class="condition-block">
+                <h3>🔍 Possible Diagnosis</h3>
+                <p>{{ condition.diagnosis }}</p>
+            </div>
+
+            <div class="condition-block">
+                <h3>❓ What Causes It?</h3>
+                <p>{{ condition.causes }}</p>
+            </div>
+
+            <div class="condition-block">
+                <h3>💊 Treatment Approach</h3>
+                <p>{{ condition.treatment }}</p>
+            </div>
+
+        </div>
+
+        <!-- When to see a therapist -->
+        <div class="condition-warning">
+            <div class="condition-warning-icon">⚠️</div>
+            <div>
+                <h4>When to See a Therapist Immediately</h4>
+                <p>{{ condition.when_to_see }}</p>
+            </div>
+        </div>
+
+        <!-- Book CTA -->
+        <div class="condition-cta">
+            <p>Ready to start your recovery? Our licensed therapists are here to help.</p>
+            <a href="{{ url_for('auth.login') }}" class="btn-book-large">
+                Book an Appointment →
+            </a>
+        </div>
+
+    </div>
+</main>
+{% endblock %}

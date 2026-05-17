@@ -1,0 +1,229 @@
+/* General Resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #FFF2DA; /* Very light grey for eye comfort */
+    color: #333;
+    font-size: 1.1rem; /* Slightly larger text for readability */
+}
+
+
+/***********************************************/
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+   
+}
+
+
+/* Container to center the bar on your page */
+.search-container {
+  display: flex;
+  z-index: 3;
+  
+}
+
+.search-bar {
+  display: flex;
+  width: 100%;
+  max-width: 470px;
+  border: 2px solid #dfe1e5;
+  border-radius: 24px; /* Gives it that modern rounded look */
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+  z-index: 3;
+}
+
+
+
+/* Hover and Focus effects */
+.search-bar:hover, 
+.search-bar:focus-within {
+  box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+  border-color: transparent;
+}
+
+.search-bar input {
+  flex: 1; /* Takes up all available space */
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  z-index: 3;
+  outline: none; /* Removes the default blue highlight */
+}
+
+.search-bar button {
+  background-color: #2C5F2D;
+  color: white;
+  border: none;
+  padding: 0 20px;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 3;
+  transition: background-color 0.2s;
+}
+
+.search-bar button:hover {
+  background-color: #50a151;
+  z-index: 3;
+}
+
+/* Header & Navigation Tabs */
+header {
+    background-color: #FFF2DA;
+    padding: 10px 20px;
+    border-bottom: 3px solid #97BC62;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-icon{
+    width: 100px;
+    
+}
+.logo{
+    display: flex;
+}
+.logo h1 {
+    font-size: 1.5rem;
+    color: #2C5F2D;
+    padding-top: 20px ;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: #666;
+}
+
+.nav-tabs {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+.nav-tabs a {
+    text-decoration: none;
+    color: #444;
+    padding: 10px 20px;
+    border-radius: 8px 8px 0 0; /* Tab shape */
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.nav-tabs a:hover, .nav-tabs a.active {
+    background-color: #97BC62;
+    color: white;
+}
+
+.contact-btn {
+    background-color: #2C5F2D;
+    color: white !important;
+    border-radius: 5px !important;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #FFF2DA;
+    padding: 60px 0;
+    z-index: 3;
+
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    color: #2C5F2D;
+    margin-bottom: 10px;
+}
+
+.img-bg-body {
+    position: absolute;
+    padding-left: 700px;
+    z-index: 1;
+
+}
+.img-bg{
+    z-index: 1;
+    width: 560px;
+    height: 400px;
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+    mask-image: radial-gradient(circle at center, black 45%, transparent 80%);
+    /* Optional: Soften the whole image a bit further */
+    opacity: 0.85;
+}
+/* Symptom Grid */
+.section-title {
+    margin: 40px 0 20px;
+    font-size: 2rem;
+    z-index: 2;
+    
+}
+
+.symptom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 8px solid #97BC62;
+    z-index: 2;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #2C5F2D;
+   
+}
+
+.card p {
+    margin-bottom: 10px;
+}
+
+.read-more {
+    width: 150px;
+    padding: 10px 30px;
+    display: inline-block;
+    color: white;
+    margin-top: 15px;
+    margin-left: 60px;
+    background-color: #2C5F2D;
+    font-weight: bold;
+    border-radius: 10px;
+    border-color: black;
+}
+.read-more:hover, .read-more.active {
+    background-color: #97BC62;
+    color: white;
+    border-color: transparent;
+}
+
+/* Footer */
+footer {
+    background-color: #2C5F2D;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+}

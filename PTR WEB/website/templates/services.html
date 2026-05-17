@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Services | Laguna Doctors Hospital PT{% endblock %}
+
+{% block content %}
+
+<main class="page-body">
+    <div class="container">
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon service-icon--green">✚</div>
+                <div class="service-body">
+                    <h2>Physical Therapy</h2>
+                    <p class="service-tag">Movement &amp; Recovery</p>
+                    <p class="service-when"><strong>When Needed:</strong> If you want to regain strength and mobility, or reduce pain after an injury, surgery, or chronic condition.</p>
+                    <p>A physical therapist helps you walk again after a stroke, strengthen muscles after surgery, or reduce chronic pain through exercise and mobility training.</p>
+                    <a href="{{ url_for('auth.login') }}" class="btn-book">Book Appointment →</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon service-icon--brown">🏠</div>
+                <div class="service-body">
+                    <h2>Occupational Therapy</h2>
+                    <p class="service-tag">Daily Living &amp; Adaptation</p>
+                    <p class="service-when"><strong>When Needed:</strong> If you struggle with everyday tasks due to illness, injury, or disability.</p>
+                    <p>An occupational therapist helps you relearn how to cook, dress, or use utensils after a stroke, and may recommend home modifications like grab bars or adaptive tools.</p>
+                    <a href="{{ url_for('auth.login') }}" class="btn-book">Book Appointment →</a>
+                </div>
+            </div>
+
+           
+
+        </div>
+    </div>
+</main>
+{% endblock %}

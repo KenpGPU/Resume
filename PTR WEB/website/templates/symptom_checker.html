@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Symptom Checker | Laguna Doctors Hospital PT{% endblock %}
+
+{% block content %}
+<main class="page-body">
+    <div class="container">
+        <div class="checker-layout">
+
+            <!-- LEFT: Questions -->
+            <div class="checker-questions">
+
+                <!-- Step 1 -->
+                <div class="checker-step" id="step1">
+                    <div class="step-label"><span class="step-num">1</span> Where is your pain?</div>
+                    <div class="chip-group" data-group="location">
+                        <button class="chip" data-value="Knee">Knee</button>
+                        <button class="chip" data-value="Back">Back</button>
+                        <button class="chip" data-value="Neck">Neck</button>
+                        <button class="chip" data-value="Shoulder">Shoulder</button>
+                        <button class="chip" data-value="Head">Head</button>
+                        <button class="chip" data-value="Hand/Wrist">Hand/Wrist</button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="checker-step" id="step2">
+                    <div class="step-label"><span class="step-num">2</span> What do you feel?</div>
+                    <div class="chip-group" data-group="feeling">
+                        <button class="chip" data-value="Sharp pain">Sharp pain</button>
+                        <button class="chip" data-value="Dull ache">Dull ache</button>
+                        <button class="chip" data-value="Numbness">Numbness</button>
+                        <button class="chip" data-value="Stiffness">Stiffness</button>
+                        <button class="chip" data-value="Swelling">Swelling</button>
+                        <button class="chip" data-value="Dizziness">Dizziness</button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="checker-step" id="step3">
+                    <div class="step-label"><span class="step-num">3</span> When does it happen?</div>
+                    <div class="chip-group" data-group="timing">
+                        <button class="chip" data-value="While moving">While moving</button>
+                        <button class="chip" data-value="Night">Night</button>
+                        <button class="chip" data-value="Morning">Morning</button>
+                        <button class="chip" data-value="After activity">After activity</button>
+                        <button class="chip" data-value="At rest">At rest</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT: Pain level + Result -->
+            <div class="checker-right">
+
+                <div class="checker-step" id="step4">
+                    <div class="step-label"><span class="step-num">4</span> Pain Level?</div>
+                    <div class="pain-slider-wrap">
+                        <input type="range" id="painSlider" min="1" max="10" value="5" class="pain-slider">
+                        <div class="pain-labels">
+                            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                        </div>
+                        <div class="pain-value-display">Pain level: <strong id="painVal">5</strong></div>
+                    </div>
+                    <button id="checkBtn" class="btn-check">Check Symptoms</button>
+                </div>
+
+                <div class="result-box" id="resultBox">
+                    <p class="result-label">Result:</p>
+                    <p class="result-name" id="resultName">—</p>
+                    <p class="result-detail" id="resultDetail"></p>
+                    <a href="{{ url_for('views.services') }}" class="btn-learn" id="learnBtn" style="display:none">Learn More →</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='symptom_checker.js') }}"></script>
+{% endblock %}
